@@ -14,6 +14,7 @@
 - `@Builder` (good for complex constructors / test fixtures)
 - `@Jacksonized` (use with `@Builder` for immutable object deserialization)
 - `@StandardException` (good for exception)
+- `@Singular` (use with `@Builder` on collection fields; the builder adds elements one at a time and builds an immutable collection that is empty when none are added)
 
 ### Use with caution
 
@@ -45,4 +46,4 @@ The following annotations are explicitly banned:
 | `@With`         | Prefer explicit builders for immutable copies              |
 | `@Accessors`    | Non-standard getter/setter patterns                        |
 
-**Rule**: Ban any annotation not explicitly listed in the Allowed section.
+**Rule**: Ban any Lombok annotation not listed in the Allowed or Use with caution sections. Nested annotations of a listed annotation follow the parent's rule (for example, `@EqualsAndHashCode.Include` and `@ToString.Exclude`).
